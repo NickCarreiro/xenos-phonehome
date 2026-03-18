@@ -1,0 +1,13 @@
+[Unit]
+Description=Send current public IP through Gmail SMTP
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/xenos-phonehome
+ExecStart=/usr/local/bin/xenos-phonehome
+StateDirectory=xenos-phonehome
+
+[Install]
+WantedBy=multi-user.target

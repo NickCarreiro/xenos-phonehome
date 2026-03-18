@@ -1,0 +1,12 @@
+[Unit]
+Description=Periodic Gmail phone-home check
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=2m
+RandomizedDelaySec=20s
+Persistent=true
+Unit=xenos-phonehome.service
+
+[Install]
+WantedBy=timers.target
